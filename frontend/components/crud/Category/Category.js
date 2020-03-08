@@ -90,14 +90,14 @@ const Category = () => {
     <>
       <form onSubmit={handleSubmit}>
         <div className='form-group'>
-          <label htmlFor='inputName'>Name</label>
+          <label htmlFor='inputName'>Category Name</label>
           <input
             onChange={handleChange}
             value={name}
             type='text'
             className='form-control'
             id='inputName'
-            placeholder='Enter name'
+            placeholder='Enter category name'
             required
           />
         </div>
@@ -105,7 +105,7 @@ const Category = () => {
           Create Category
         </button>
       </form>
-      <div className='mt-4'>
+      <div className='mt-4 mb-5'>
         {categories.map(category => (
           <button
             onDoubleClick={() => deleteConfirm(category.slug)}
@@ -119,46 +119,6 @@ const Category = () => {
             {category.name}
           </button>
         ))}
-
-        <div
-          class='modal fade'
-          id='exampleModalCenter'
-          tabindex='-1'
-          role='dialog'
-          aria-labelledby='exampleModalCenterTitle'
-          aria-hidden='true'
-        >
-          <div class='modal-dialog modal-dialog-centered' role='document'>
-            <div class='modal-content'>
-              <div class='modal-header'>
-                <h5 class='modal-title' id='exampleModalLongTitle'>
-                  Modal title
-                </h5>
-                <button
-                  type='button'
-                  class='close'
-                  data-dismiss='modal'
-                  aria-label='Close'
-                >
-                  <span aria-hidden='true'>&times;</span>
-                </button>
-              </div>
-              <div class='modal-body'>...</div>
-              <div class='modal-footer'>
-                <button
-                  type='button'
-                  class='btn btn-secondary'
-                  data-dismiss='modal'
-                >
-                  Close
-                </button>
-                <button type='button' class='btn btn-primary'>
-                  Save changes
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </>
   );
