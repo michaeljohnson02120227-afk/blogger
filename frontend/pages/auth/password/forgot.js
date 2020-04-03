@@ -28,12 +28,6 @@ const ForgotPassword = () => {
     setValues({ ...values, message: '', error: '' });
     const data = await forgotPassword({ email });
     if (data.error) {
-      setValues({
-        ...values,
-        message: data.message,
-        email: '',
-        showForm: false
-      });
       setValues({ ...values, error: data.error });
     } else {
       setValues({
@@ -59,8 +53,10 @@ const ForgotPassword = () => {
             {showSuccessMessage()}
             {showErrorMessage()}
           </div>
+        </div>
+        <div className='row'>
           <div className='col-xl-6 col-md-8 mx-auto pt-5'>
-            <h3 className='text-center pb-3'>Reset Password</h3>
+            <h3 className='text-center pb-3'>Forgot Password</h3>
             <p className='text-center pb-3'>
               Please enter your email address to request a pasword reset.
             </p>
@@ -76,11 +72,8 @@ const ForgotPassword = () => {
                 />
               </div>
               <div>
-                <button
-                  type='submit'
-                  className='btn btn-outline-dark btn-block'
-                >
-                  Reset Password
+                <button type='submit' className='btn btn-success btn-block'>
+                  Request Password Reset
                 </button>
               </div>
             </form>
