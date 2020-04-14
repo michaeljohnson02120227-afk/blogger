@@ -74,14 +74,14 @@ const SigninComponent = () => {
               <FormInput
                 onChange={handleChange('email')}
                 type='email'
-                label='Enter email'
+                label='Email'
                 value={email}
               />
 
               <FormInput
                 onChange={handleChange('password')}
                 type='password'
-                label='Enter password'
+                label='Password'
                 value={password}
               />
 
